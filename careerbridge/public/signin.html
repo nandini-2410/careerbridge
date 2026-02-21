@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sign In</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #ff758c, #ff7eb3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 300px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #ff758c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #e64980;
+        }
+
+        p {
+            text-align: center;
+        }
+
+        a {
+            text-decoration: none;
+            color: #ff758c;
+        }
+    </style>
+</head>
+<body>
+
+<form onsubmit="loginUser(event)">
+<input id="email" type="email" required>
+<input id="password" type="password" required>
+<button type="submit">Login</button>
+</form>
+
+<script>
+async function loginUser(e){
+e.preventDefault()
+
+let email=document.getElementById("email").value
+let password=document.getElementById("password").value
+
+let res=await fetch("http://localhost:5000/signin",{
+method:"POST",
+credentials:"include",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({email,password})
+})
+
+let msg=await res.text()
+alert(msg)
+
+if(msg=="Login Success"){
+window.location.href="http://localhost:5000/"
+}
+}
+</script>
+
+</body>
+</html>

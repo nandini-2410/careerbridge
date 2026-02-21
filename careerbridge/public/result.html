@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Result</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1 id="resultText"></h1>
+<button onclick="goHome()">Go Back Home</button>
+
+<script src="script.js"></script>
+
+let data = JSON.parse(localStorage.getItem("analysis"))
+
+let box = document.getElementById("resultText")
+
+box.innerHTML = `
+
+<h2>🧠 Student Performance Analysis</h2>
+
+Logic Score : ${data.logic} (${data.logicLevel})<br>
+Creativity Score : ${data.creativity} (${data.creativityLevel})<br>
+Practice Score : ${data.practice} (${data.practiceLevel})<br>
+Personality Score : ${data.personality} (${data.personalityLevel})<br>
+Technical Knowledge : ${data.technical} (${data.technicalLevel})<br>
+Domain Knowledge : ${data.domainKnowledge} (${data.domainLevel})<br>
+Aptitude Ability : ${data.aptitude} (${data.aptitudeLevel})<br>
+
+<hr>
+
+<h2>🛣 Recommended Learning Roadmap</h2>
+
+`
+
+data.roadmap.forEach(c=>{
+box.innerHTML += c[0]+" ("+c[1]+")<br>"
+})
+
+</script>
+</body>
+</html>
